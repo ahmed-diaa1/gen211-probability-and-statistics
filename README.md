@@ -10,6 +10,18 @@ Three folders, each with the code, the report and the graphs for one assignment.
 | `Project2` | Project 2: piecewise curve fit of a 10,000-point data set | MATLAB |
 | `Lab1_MATLAB` | The same Lab 1 as `Project1`, rewritten in MATLAB | MATLAB |
 
+## Run output
+
+Screenshots of the actual runs, one per folder. Each one shows the command that was typed and what the terminal printed.
+
+| Folder | Command | Screenshot |
+| --- | --- | --- |
+| `Project1` | `python3 Project1_Analysis.py` | [`Project1/screenshots/run.png`](Project1/screenshots/run.png) |
+| `Project2` | `octave --no-gui -q Project2_CurveFit.m` | [`Project2/screenshots/run.png`](Project2/screenshots/run.png) |
+| `Lab1_MATLAB` | `octave --no-gui -q Lab1_Analysis.m` | [`Lab1_MATLAB/screenshots/run.png`](Lab1_MATLAB/screenshots/run.png) |
+
+The two `.m` files were run in GNU Octave 11.3, not in MATLAB; see [Octave](#octave) below.
+
 ## Project1: frequency distribution
 
 45 daily power consumption readings in kWh, from 64 to 110, grouped into six classes of width 8, running from 64-71 up to 104-111.
@@ -30,6 +42,8 @@ python Project1_Analysis.py
 ```
 
 The script prints the table and writes the six PNGs into whatever folder you run it from, so run it inside `Project1` if you want the files next to the code.
+
+![Project 1 run output](Project1/screenshots/run.png)
 
 ## Project2: curve fitting
 
@@ -57,6 +71,8 @@ Run it in MATLAB, from inside the folder so the data file is found:
 Project2_CurveFit
 ```
 
+![Project 2 run output](Project2/screenshots/run.png)
+
 ## Lab1_MATLAB: Lab 1 in MATLAB
 
 The same 45 readings and the same six classes as `Project1`, worked out in MATLAB instead of Python, so it gives the same numbers: mean 85.9333 kWh raw and 86.3444 grouped, variance 124.6400 and 127.4727 raw, 128.4425 and 131.3616 grouped, fullest class 88-95 with 12 days. It prints the frequency table and writes the same six graphs.
@@ -65,6 +81,10 @@ The same 45 readings and the same six classes as `Project1`, worked out in MATLA
 Lab1_Analysis
 ```
 
+![Lab 1 MATLAB run output](Lab1_MATLAB/screenshots/run.png)
+
 ## Octave
 
-`Project2` and `Lab1_MATLAB` were run and tested on GNU Octave, not on MATLAB. They use only `polyfit`, `polyval`, `fminsearch`, `bar`, `plot`, `print` and `fprintf`, so they also run in MATLAB unchanged, and the numbers above are the ones the code printed.
+MATLAB is not available on this machine, so `Project2` and `Lab1_MATLAB` were run with GNU Octave 11.3 (`octave --no-gui -q`), and the screenshots above are from those runs. They use only `polyfit`, `polyval`, `fminsearch`, `bar`, `plot`, `print` and `fprintf`, so they also run in MATLAB unchanged.
+
+The Octave run prints the same numbers as the two reports, with one last-digit difference in segment 4 of Project 2: the exponential constants come out as 69.7820 and 20.0333 where the report has 69.7818 and 20.0334. `fminsearch` stops at a slightly different point of the same minimum; the 2-norm, the squared error, the RMSE and R^2 are identical to four decimals.
